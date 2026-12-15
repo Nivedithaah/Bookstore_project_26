@@ -3,11 +3,12 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
+import { GoogleOAuthProvider } from '@react-oauth/google';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-    <App />
-    </BrowserRouter>
+<GoogleOAuthProvider clientId='1051581696457-84ugof5n8d674tafb8menaplgp2rij6p.apps.googleusercontent.com'>    <App /></GoogleOAuthProvider>
+   </BrowserRouter>
   </StrictMode>,
 )
