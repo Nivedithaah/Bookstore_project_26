@@ -124,7 +124,20 @@ Mongoose
         -Process - it is a node js global object which provides information and control over the current running node js application 
                 -Environment variable - they are secret data or configuration of an application, to hold environment variables we have to create .env files
 
+        MULTER
+------------------------------
+Multer is a node js  middleware for handling multipart/form data
+usage of multer:
+        - multer adds a body object and a file or files object to the request object 
+        -the body object contains the values of the text fieldes of the form
+        -the file or files object contains the files upload via the form
+        -define storage for uplaoding files
+        -it can apply filtering as well
 
+we can apply multer middleware as router specific
+Methods in multer 
+        1.single('fieldName'):used to handle single uploaded files
+        2.array('fieldName'):used to handle multiple uploaded files
 
       CORS : CROSS ORGIN RESOURCE SHARING
 ----------------------------------------------------
@@ -150,6 +163,18 @@ Mongoose
 5.Authentication & Authorisation
  -Authentication is the process of verifying the identity of  a user
  -Authorisation means checkeing what permission a user has to do after login.
+
+6.Middleware : function that runs between the request and response cycle
+ -Middleware function can 
+   1.Passes control to the next middleware /controller function
+   2.sends response directly
+   3.Handles errors
+ -Types of middleware:
+        1.Application specific hardware:A middleware active in entire step
+        2.Route specific middleware :A middleware only active at certain route 
+ -to create middleware : create a function with 3 arguments (req,res,next)
+ -Request flow : Client request->Middleware-> route handler-> response
+
 
 Json Web Token
 ---------------
