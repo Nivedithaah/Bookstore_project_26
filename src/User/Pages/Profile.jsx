@@ -6,6 +6,8 @@ import Edit from '../Components/Edit'
 import UploadBooks from '../Components/UploadBooks'
 import UploadStatus from '../Components/UploadStatus'
 import PurchaseHistory from '../Components/PurchaseHistory'
+import axiosInstance from '../../API/axiosInstance'
+
 
 function Profile() {
 
@@ -29,7 +31,7 @@ function Profile() {
     <Header/>
       <div className='bg-black' style={{height:'200px'}}>      </div>
         <div className='bg-white p-3' style={{height:'230px',width:'230px',borderRadius:'50%',marginLeft:'75px',marginTop:'-130px'}}>
-          <img style={{height:'200px',width:'200px',borderRadius:'50%'}} src={dp==""?"https://img.magnific.com/free-vector/user-circles-set_78370-4704.jpg?semt=ais_hybrid&w=740&q=80":dp}  alt="user" />
+          <img style={{height:'200px',width:'200px',borderRadius:'50%'}} src={dp==""?"https://img.magnific.com/free-vector/user-circles-set_78370-4704.jpg?semt=ais_hybrid&w=740&q=80":dp.startsWith("https://lh3.googleusercontent.com")?dp:`${axiosInstance.defaults.baseURL}/uploads/${dp}`}  alt="user" />
         </div>
        <div className='flex justify-between px-20 mt-5'>
           <div className='flex items-center'>
